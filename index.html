@@ -1,11 +1,403 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
-</head>
-<body>
-    
-</body>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Examen Edgar Moreno - animaciones</title>
+    <style>
+      .body {
+        margin: 0;
+        padding: 0px;
+        box-sizing: border-box;
+        height: 100vh;
+      }
+
+      .caja {
+        display: flex;
+        gap: 10px;
+      }
+
+      .card {
+        width: 300px;
+        border: 1px solid #ccc;
+        border-radius: 20px;
+        margin: 20px;
+        font-family: Arial, sans-serif;
+        transition:
+          background-color 0.3s ease-in-out,
+          box-shadow 0.3s ease,
+          transform 0.4s ease-in-out;
+        background-color: white;
+      }
+
+      .card:hover {
+        transform: scale(1.05) translateY(-10px);
+        background-color: rgb(219, 217, 217);
+        box-shadow: 0 10px 12px rgba(0, 0, 0, 0.2);
+      }
+
+      .botoncito1 {
+        width: 200px;
+        height: 50px;
+        background-color: #3498db;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        color: white;
+        font-weight: bold;
+      }
+
+      .botoncito1:hover {
+        background-color: #2980b9;
+      }
+
+      .botoncito2 {
+        width: 200px;
+        height: 50px;
+        background-color: #3498db;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+        transition: transform 0.6s ease-in-out;
+        background-color: red;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        color: white;
+        font-weight: bold;
+      }
+
+      .botoncito2:active {
+        transform: rotate(360deg);
+      }
+
+      .botoncito3 {
+        width: 200px;
+        height: 50px;
+        background-color: #3498db;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+        transition: transform 0.2s ease;
+        background-color: green;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        color: white;
+        font-weight: bold;
+      }
+
+      .botoncito3:hover {
+        transform: scale(1.2);
+      }
+
+      .botoncito4 {
+        width: 200px;
+        height: 50px;
+        background-color: #3498db;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+        transition: transform 0.3s ease-in-out;
+        background-color: rgb(132, 20, 167);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        color: white;
+        font-weight: bold;
+      }
+
+      .botoncito4:hover {
+        transform: rotate(5deg) scale(1.1);
+      }
+
+      li a {
+        color: black;
+        transition: color 0.25s ease-out;
+      }
+
+      li:hover a {
+        color: rgb(114, 114, 235);
+      }
+
+      li:hover a .a {
+        transform: translateX(0px);
+      }
+
+      li:hover a .b {
+        transform: translateX(55px);
+      }
+
+      @keyframes pulso {
+        0% {
+          transform: scale(1);
+        }
+        50% {
+          transform: scale(1.2);
+        }
+        100% {
+          transform: scale(1);
+        }
+      }
+
+      .redonda {
+        width: 100px;
+        height: 100px;
+        background-color: rgb(160, 24, 130);
+        border-radius: 50%;
+        animation: pulso 2s ease-in-out infinite;
+      }
+
+      @keyframes cargar {
+        0% {
+          transform: rotate(0deg);
+        }
+
+        100% {
+          transform: rotate(360deg);
+        }
+      }
+
+      .loading {
+        width: 100px;
+        height: 100px;
+        border-top: 6px solid blue;
+        border-left: 6px solid rgb(221, 220, 220);
+        border-right: 6px solid rgb(221, 220, 220);
+        border-bottom: 6px solid rgb(221, 220, 220);
+        border-radius: 100%;
+        animation: cargar 1s linear infinite;
+      }
+
+      a {
+        text-decoration: none;
+        color: black;
+        font-size: 22px;
+        font-weight: bold;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Ejercicio 1</h1>
+    <div class="caja">
+      <div class="card">
+        <div style="background-color: #a308eb; height: 200px"></div>
+        <div style="margin: 15px">
+          <h5>Card 1</h5>
+          <p>
+            Lorem ipsum dolor sit amet consectetur adipisicing elit. Eaque,
+            recusandae. Saepe tenetur facere doloremque adipisci nam assumenda
+            veniam deserunt temporibus animi reiciendis, labore, eos et porro,
+            pariatur accusamus. Nostrum, magni?
+          </p>
+        </div>
+      </div>
+      <div class="card">
+        <div style="background-color: #bb2456; height: 200px"></div>
+        <div style="margin: 15px">
+          <h5>Card 2</h5>
+          <p>
+            Lorem ipsum dolor sit amet consectetur adipisicing elit. Eaque,
+            recusandae. Saepe tenetur facere doloremque adipisci nam assumenda
+            veniam deserunt temporibus animi reiciendis, labore, eos et porro,
+            pariatur accusamus. Nostrum, magni?
+          </p>
+        </div>
+      </div>
+      <div class="card">
+        <div style="background-color: #29a0f0; height: 200px"></div>
+        <div style="margin: 15px">
+          <h5>Card 3</h5>
+          <p>
+            Lorem ipsum dolor sit amet consectetur adipisicing elit. Eaque,
+            recusandae. Saepe tenetur facere doloremque adipisci nam assumenda
+            veniam deserunt temporibus animi reiciendis, labore, eos et porro,
+            pariatur accusamus. Nostrum, magni?
+          </p>
+        </div>
+      </div>
+    </div>
+    <h1>Ejercicio 2</h1>
+    <div style="display: flex; gap: 20px">
+      <div class="botoncito1">TRANSICIÓ DE FONS</div>
+      <div class="botoncito2">ROTACIÓ AL CLICK</div>
+      <div class="botoncito3">ESCALA</div>
+      <div class="botoncito4">COMBINACIÓ</div>
+    </div>
+    <h1>Ejercicio 3</h1>
+    <div style="width: 100%; display: flex; justify-content: center">
+      <div class="redonda"></div>
+    </div>
+    <h1>Ejercicio 4</h1>
+    <div
+      style="
+        width: 100%;
+        height: 40px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+      "
+    >
+      <nav
+        style="
+          background-color: rgb(202, 200, 200);
+          width: 100%;
+          display: flex;
+          justify-content: center;
+        "
+      >
+        <ul style="display: flex; gap: 50px; list-style: none; padding: 10px">
+          <li>
+            <a href=""
+              >Home <br />
+              <div
+                class="a"
+                style="
+                  display: flex;
+                  position: relative;
+                  overflow: hidden;
+                  gap: 20px;
+                "
+              >
+                <div
+                  class="b"
+                  style="
+                    width: 55px;
+                    height: 2px;
+                    background-color: rgb(114, 114, 235);
+                    position: relative;
+                    left: -55px;
+                    transition: all 0.3s ease-out;
+                  "
+                ></div>
+                <div
+                  style="
+                    width: 30px;
+                    height: 2px;
+                    background-color: transparent;
+                    position: relative;
+                    left: -45px;
+                    transition: all 0.3s ease-out;
+                  "
+                ></div>
+              </div>
+            </a>
+          </li>
+          <li>
+            <a href=""
+              >Sobre <br />
+              <div
+                class="a"
+                style="
+                  display: flex;
+                  position: relative;
+                  overflow: hidden;
+                  gap: 20px;
+                "
+              >
+                <div
+                  class="b"
+                  style="
+                    width: 55px;
+                    height: 2px;
+                    background-color: rgb(114, 114, 235);
+                    position: relative;
+                    left: -55px;
+                    transition: all 0.3s ease-out;
+                  "
+                ></div>
+                <div
+                  style="
+                    width: 30px;
+                    height: 2px;
+                    background-color: transparent;
+                    position: relative;
+                    left: -45px;
+                    transition: all 0.3s ease-out;
+                  "
+                ></div>
+              </div>
+            </a>
+          </li>
+          <li>
+            <a href=""
+              >Serveis <br />
+              <div
+                class="a"
+                style="
+                  display: flex;
+                  position: relative;
+                  overflow: hidden;
+                  gap: 20px;
+                "
+              >
+                <div
+                  class="b"
+                  style="
+                    width: 55px;
+                    height: 2px;
+                    background-color: rgb(114, 114, 235);
+                    position: relative;
+                    left: -55px;
+                    transition: all 0.3s ease-out;
+                  "
+                ></div>
+                <div
+                  style="
+                    width: 30px;
+                    height: 2px;
+                    background-color: transparent;
+                    position: relative;
+                    left: -45px;
+                    transition: all 0.3s ease-out;
+                  "
+                ></div>
+              </div>
+            </a>
+          </li>
+          <li>
+            <a href=""
+              >Contacte <br />
+              <div
+                class="a"
+                style="
+                  display: flex;
+                  position: relative;
+                  overflow: hidden;
+                  gap: 20px;
+                "
+              >
+                <div
+                  class="b"
+                  style="
+                    width: 55px;
+                    height: 2px;
+                    background-color: rgb(114, 114, 235);
+                    position: relative;
+                    left: -55px;
+                    transition: all 0.3s ease-out;
+                  "
+                ></div>
+                <div
+                  style="
+                    width: 30px;
+                    height: 2px;
+                    background-color: transparent;
+                    position: relative;
+                    left: -45px;
+                    transition: all 0.3s ease-out;
+                  "
+                ></div>
+              </div>
+            </a>
+          </li>
+        </ul>
+      </nav>
+    </div>
+    <h1>Ejercicio 5</h1>
+    <div class="loading"></div>
+  </body>
 </html>
